@@ -17,93 +17,99 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <img src="assets/journal.png" alt="" width="38" height="38">
-      <div>
-        <h1>Albion Journal Calculator</h1>
-        <p data-text="subtitle"></p>
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/journal.png" alt="" width="36" height="36">
+        <span>Albion Journal Calculator</span>
       </div>
-    </div>
-    <div class="header-actions">
-      <a class="queue-link" href="#craft-panel"><span data-text="crafts"></span> <span id="mobile-craft-count">0</span></a>
-      <label class="language-control">
-        <span class="sr-only" data-text="language"></span>
-        <select id="language">
-          <option value="es">Español</option>
-          <option value="en">English</option>
-        </select>
-      </label>
+      <div class="header-actions">
+        <a class="queue-link" href="#craft-panel"><span data-text="crafts"></span> <span id="mobile-craft-count">0</span></a>
+        <label class="language-control">
+          <span class="sr-only" data-text="language"></span>
+          <select id="language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
 
-  <main class="workspace">
-    <aside class="category-panel">
-      <div class="category-heading">
-        <h2 data-text="categories"></h2>
-        <button type="button" id="category-toggle" aria-controls="navigation" aria-expanded="false">
-          <span data-text="categories"></span><span class="caret" aria-hidden="true"></span>
-        </button>
-      </div>
-      <nav id="navigation"></nav>
-    </aside>
-
-    <section class="catalog-panel" aria-labelledby="catalog-title">
-      <div class="catalog-header">
-        <div class="catalog-heading">
-          <div>
-            <p class="section-label" data-text="catalog"></p>
-            <h2 id="catalog-title"></h2>
-          </div>
-          <span id="result-count" class="result-count" role="status"></span>
-        </div>
-        <div class="filters">
-          <label class="search-field">
-            <span class="sr-only" data-text="search"></span>
-            <span class="search-icon" aria-hidden="true"></span>
-            <input id="search" type="search" autocomplete="off" spellcheck="false">
-          </label>
-          <label class="select-field">
-            <span data-text="tier"></span>
-            <select id="tier"></select>
-          </label>
-          <label class="select-field">
-            <span data-text="enchantment"></span>
-            <select id="enchantment"></select>
-          </label>
-        </div>
-      </div>
-      <div id="catalog-grid" class="catalog-grid"></div>
-      <p id="catalog-empty" class="empty-note" hidden data-text="noResults"></p>
+  <main>
+    <section class="forge-banner" aria-labelledby="forge-title">
+      <h1 id="forge-title" data-text="forgeTitle"></h1>
+      <p data-text="subtitle"></p>
     </section>
 
-    <aside class="craft-panel" id="craft-panel" aria-labelledby="craft-title">
-      <section class="craft-section">
-        <div class="section-heading">
-          <h2 id="craft-title" data-text="crafts"></h2>
-          <button id="clear" type="button" class="text-button danger" data-text="clear" disabled></button>
+    <div class="workspace">
+      <aside class="category-panel">
+        <div class="category-heading">
+          <h2 data-text="categories"></h2>
+          <button type="button" id="category-toggle" aria-controls="navigation" aria-expanded="false">
+            <span data-text="categories"></span><span class="caret" aria-hidden="true"></span>
+          </button>
         </div>
-        <div id="craft-list"></div>
-        <div id="craft-empty" class="empty-note craft-empty">
-          <div class="empty-symbol" aria-hidden="true">+</div>
-          <p data-text="emptyList"></p>
+        <nav id="navigation"></nav>
+      </aside>
+
+      <section class="catalog-panel" aria-labelledby="catalog-title">
+        <div class="catalog-header">
+          <div class="catalog-heading">
+            <div>
+              <p class="section-label" data-text="catalog"></p>
+              <h2 id="catalog-title"></h2>
+            </div>
+            <span id="result-count" class="result-count" role="status"></span>
+          </div>
+          <div class="filters">
+            <label class="search-field">
+              <span class="sr-only" data-text="search"></span>
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="search" type="search" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="select-field">
+              <span data-text="tier"></span>
+              <select id="tier"></select>
+            </label>
+            <label class="select-field">
+              <span data-text="enchantment"></span>
+              <select id="enchantment"></select>
+            </label>
+          </div>
         </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <p id="catalog-empty" class="empty-note" hidden data-text="noResults"></p>
       </section>
-      <section class="summary-section" aria-labelledby="summary-title">
-        <div class="section-heading">
-          <h2 id="summary-title" data-text="summary"></h2>
-          <button class="quiet-button" type="button" id="copy" data-text="copy" disabled></button>
-        </div>
-        <div class="summary-totals">
-          <div><span data-text="toBuy"></span><strong id="total-buy">0</strong></div>
-          <div><span data-text="full"></span><strong id="total-full">0</strong></div>
-        </div>
-        <div id="summary-list"></div>
-        <p id="summary-empty" class="summary-empty" data-text="emptySummary"></p>
-        <p id="unresolved" class="notice" hidden></p>
-        <textarea id="copy-fallback" rows="5" readonly hidden></textarea>
-        <p id="status" class="status" role="status"></p>
-      </section>
-    </aside>
+
+      <aside class="craft-panel" id="craft-panel" aria-labelledby="craft-title">
+        <section class="craft-section">
+          <div class="section-heading">
+            <h2 id="craft-title" data-text="crafts"></h2>
+            <button id="clear" type="button" class="text-button" data-text="clear" disabled></button>
+          </div>
+          <div id="craft-list"></div>
+          <div id="craft-empty" class="empty-note craft-empty">
+            <img class="empty-journal" src="assets/journal.png" alt="" width="48" height="48">
+            <p data-text="emptyList"></p>
+          </div>
+        </section>
+        <section class="summary-section" aria-labelledby="summary-title">
+          <div class="section-heading">
+            <h2 id="summary-title" data-text="summary"></h2>
+            <button class="quiet-button" type="button" id="copy" data-text="copy" disabled></button>
+          </div>
+          <div class="summary-totals">
+            <div><span data-text="toBuy"></span><strong id="total-buy">0</strong></div>
+            <div><span data-text="full"></span><strong id="total-full">0</strong></div>
+          </div>
+          <div id="summary-list"></div>
+          <p id="summary-empty" class="summary-empty" data-text="emptySummary"></p>
+          <p id="unresolved" class="notice" hidden></p>
+          <textarea id="copy-fallback" rows="5" readonly hidden></textarea>
+          <p id="status" class="status" role="status"></p>
+        </section>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">

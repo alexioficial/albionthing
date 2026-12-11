@@ -5,12 +5,13 @@
   const { FAME_SCALE, MAX_QUANTITY_DIGITS, parseQuantity, summarize } = AlbionCalculator;
   const catalog = create(AlbionItemData, AlbionJournalData);
   const strings = {
-    subtitle: ['Diarios de artesanía de Albion Online', 'Albion Online crafting journals'],
+    forgeTitle: ['Diarios de artesanía', 'Crafting Journals'],
+    subtitle: ['Calcula cuántos diarios necesitas para fabricar tu equipo en Albion Online.', 'Calculate how many journals you need to craft your gear in Albion Online.'],
     language: ['Idioma', 'Language'],
     categories: ['Categorías', 'Categories'],
     catalog: ['Catálogo', 'Catalog'],
-    search: ['Buscar por nombre', 'Search by name'],
-    searchHint: ['Buscar en español o inglés…', 'Search in Spanish or English…'],
+    search: ['Buscar por nombre en español o inglés', 'Search by name in Spanish or English'],
+    searchHint: ['Buscar…', 'Search…'],
     tier: ['Tier', 'Tier'],
     enchantment: ['Encantamiento', 'Enchantment'],
     quantity: ['Cantidad', 'Quantity'],
